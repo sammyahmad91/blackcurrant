@@ -1,0 +1,37 @@
+source: ferc
+enabled: true
+kb_bucket: regulatory
+document_type: regulatory_filing
+vertical: regulatory
+
+update_cadence:
+  schedule: weekly
+  strategy: elibrary_advanced_search
+  description: Query FERC eLibrary AdvancedSearch API by keyword and date range
+
+api:
+  # www.ferc.gov RSS is Cloudflare-protected (403) — using eLibrary JSON API instead
+  search_api_url: https://elibrary.ferc.gov/eLibrarywebapi/api/Search/AdvancedSearch
+  delay_seconds: 2.0
+  page_size: 50
+
+search_terms:
+  - name: grid_modernization
+    query: "grid modernization"
+  - name: transmission
+    query: "transmission planning"
+  - name: renewable_integration
+    query: "renewable energy integration"
+
+storage_policy:
+  default_mode: ABSTRACT_ONLY
+  link_only_types:
+    - Attachment
+
+domain_tags:
+  - ferc
+  - regulatory
+
+date_backfill:
+  default_start: "2018-01-01"
+  default_end: null

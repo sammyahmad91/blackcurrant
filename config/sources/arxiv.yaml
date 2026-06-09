@@ -1,0 +1,48 @@
+source: arxiv
+enabled: true
+kb_bucket: research
+document_type: research_paper
+vertical: research
+
+update_cadence:
+  schedule: daily
+  strategy: incremental_by_submitted_date
+  description: Fetch new submissions since last successful run per query
+
+api:
+  base_url: https://export.arxiv.org/api/query
+  page_size: 200
+  delay_seconds: 3.0
+
+queries:
+  - name: power_systems
+    search_query: "cat:eess.SY OR cat:eess.SP"
+    sort_by: submittedDate
+    sort_order: descending
+  - name: ai_ml_foundations
+    search_query: "cat:cs.AI OR cat:cs.LG OR cat:stat.ML"
+    sort_by: submittedDate
+    sort_order: descending
+  - name: datacenter_systems
+    search_query: "cat:cs.DC OR cat:cs.AR OR cat:cs.NI"
+    sort_by: submittedDate
+    sort_order: descending
+  - name: energy_physics
+    search_query: "cat:physics.app-ph OR cat:cond-mat.mtrl-sci"
+    sort_by: submittedDate
+    sort_order: descending
+
+storage_policy:
+  default_mode: ABSTRACT_ONLY
+  full_text_categories:
+    - cs.DC
+    - cs.LG
+    - eess.SY
+
+domain_tags:
+  - arxiv
+  - research
+
+date_backfill:
+  default_start: "2020-01-01"
+  default_end: null

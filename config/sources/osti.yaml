@@ -1,0 +1,35 @@
+source: osti
+enabled: true
+kb_bucket: research
+document_type: technical_report
+vertical: research
+
+update_cadence:
+  schedule: weekly
+  strategy: osti_api_date_range
+  description: Query DOE OSTI API for NREL/DOE technical reports by publication date
+
+api:
+  base_url: https://www.osti.gov/api/v1/records
+  page_size: 100
+  delay_seconds: 1.0
+
+search_queries:
+  - name: grid_energy
+    query: "grid modernization renewable energy"
+  - name: ml_energy
+    query: "machine learning power systems"
+  - name: datacenter_energy
+    query: "data center energy efficiency"
+
+storage_policy:
+  default_mode: ABSTRACT_ONLY
+
+domain_tags:
+  - osti
+  - doe
+  - research
+
+date_backfill:
+  default_start: "2018-01-01"
+  default_end: null

@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "techradar-agent": {
+      "command": "python",
+      "args": ["-m", "techradar.mcp.server"],
+      "cwd": "${workspaceFolder}",
+      "env": {
+        "TECHRADAR_DATA_DIR": "${workspaceFolder}/data"
+      }
+    }
+  }
+}

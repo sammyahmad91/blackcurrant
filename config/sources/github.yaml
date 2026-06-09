@@ -1,0 +1,48 @@
+source: github
+enabled: true
+kb_bucket: practitioner
+document_type: repository
+vertical: practitioner
+
+update_cadence:
+  schedule: daily
+  strategy: search_by_pushed_date
+  description: Search repos sorted by recent activity; requires GITHUB_TOKEN for scale
+
+api:
+  base_url: https://api.github.com
+  search_endpoint: /search/repositories
+  delay_seconds: 1.0
+  per_page: 100
+  auth_env_var: GITHUB_TOKEN
+
+search_queries:
+  - name: energy_ml
+    query: "energy grid machine-learning stars:>20"
+    sort: updated
+    order: desc
+  - name: mlops_inference
+    query: "mlops inference serving stars:>50"
+    sort: updated
+    order: desc
+  - name: datacenter_ml
+    query: "data-center gpu inference stars:>30"
+    sort: updated
+    order: desc
+  - name: renewable_forecasting
+    query: "renewable energy forecasting stars:>20"
+    sort: updated
+    order: desc
+
+storage_policy:
+  default_mode: FULL_TEXT
+  max_readme_chars: 50000
+
+domain_tags:
+  - github
+  - practitioner
+
+date_backfill:
+  default_start: "2020-01-01"
+  default_end: null
+  filter_field: pushed

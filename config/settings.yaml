@@ -1,0 +1,49 @@
+app:
+  name: TechRadar Agent
+  version: "1.0.0"
+
+storage:
+  sqlite_path: data/techradar.db
+  qdrant_path: data/qdrant
+  collection_name: techradar_chunks
+
+embeddings:
+  model: BAAI/bge-small-en-v1.5
+  dimension: 384
+  batch_size: 64
+
+reranker:
+  model: cross-encoder/ms-marco-MiniLM-L-6-v2
+  top_k: 20
+
+chunking:
+  max_tokens: 512
+  overlap_tokens: 100
+  encoding: cl100k_base
+
+retrieval:
+  default_top_k: 10
+  candidate_multiplier: 5
+  kb_confidence_threshold: 0.55
+
+ingestion:
+  similarity_threshold: 0.92
+  request_timeout_seconds: 30
+  max_retries: 3
+  batch_commit_size: 100
+
+agent:
+  ollama_base_url: http://localhost:11434
+  ollama_model: llama3.2
+  web_fallback_enabled: true
+
+buckets:
+  - id: research
+    label: Research
+    description: Academic literature, DOE/NREL reports, conference proceedings
+  - id: regulatory
+    label: Regulatory
+    description: FERC orders, NERC standards, IEA reports, policy documents
+  - id: practitioner
+    label: Practitioner
+    description: GitHub repositories, release notes, industry whitepapers
